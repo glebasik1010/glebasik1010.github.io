@@ -219,6 +219,37 @@
   .redact.revealed .bar{display:none;}
   .redact.revealed .masked{display:inline;}
 
+  .langsw{
+    position:fixed;
+    top:14px; right:14px;
+    z-index:10;
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    display:flex;
+    align-items:center;
+    gap:5px;
+    background:rgba(10,8,6,0.75);
+    border:1px solid var(--amber-faint);
+    border-radius:5px;
+    padding:5px 9px;
+    backdrop-filter:blur(4px);
+  }
+  .langsw button{
+    background:none;
+    border:none;
+    color:var(--amber-dim);
+    cursor:pointer;
+    font-family:inherit;
+    font-size:inherit;
+    padding:2px 3px;
+  }
+  .langsw button.active{color:var(--amber); font-weight:700;}
+  .langsw .lsep{color:var(--amber-faint);}
+
+  @media (max-width:480px){
+    .langsw{top:8px; right:8px; font-size:10px; padding:4px 7px;}
+  }
+
   @media (max-width:480px){
     body{font-size:13px;}
     .term{padding:28px 14px 60px;}
@@ -232,41 +263,45 @@
 
 <div class="scan-artifact"></div>
 
+<div class="langsw" id="langsw">
+  <button data-lang="ru" onclick="setLang('ru')">RU</button><span class="lsep">/</span><button data-lang="en" onclick="setLang('en')">EN</button><span class="lsep">/</span><button data-lang="de" onclick="setLang('de')">DE</button><span class="lsep">/</span><button data-lang="zh" onclick="setLang('zh')">ZH</button>
+</div>
+
 <div class="term">
 
   <div class="banner">
     <span class="glitch" data-text="neikych — networking &amp; traffic">neikych — networking &amp; traffic</span>
-    <div class="status-line">system online — connection secure</div>
+    <div class="status-line" data-i18n="status_line">system online — connection secure</div>
   </div>
 
   <p class="prompt"><span class="user">neikych</span><span class="sep">@</span><span class="path">vpn</span><span class="sep">:~$</span> <span class="cmd">whoami</span></p>
   <div class="out">
     <div class="kv">
-      <span class="k">handle</span><span class="v">Neikych <span class="dim">(рабочий аккаунт)</span></span>
-      <span class="k">main</span><span class="v hi"><span class="redact" onclick="this.classList.toggle('revealed')"><span class="bar">Glebasik_official</span><span class="masked">Gle••••••••••cial</span></span> <span class="dim">(основной · тапни)</span></span>
+      <span class="k">handle</span><span class="v">Neikych <span class="dim" data-i18n="handle_label">(рабочий аккаунт)</span></span>
+      <span class="k">main</span><span class="v hi"><span class="redact" onclick="this.classList.toggle('revealed')"><span class="bar">Glebasik_official</span><span class="masked">Gle••••••••cial</span></span> <span class="dim" data-i18n="main_label">(основной)</span></span>
       <span class="k">role</span><span class="v">networking · vpn · traffic</span>
     </div>
   </div>
 
   <p class="prompt"><span class="user">neikych</span><span class="sep">@</span><span class="path">vpn</span><span class="sep">:~$</span> <span class="cmd">cat about.txt</span></p>
   <div class="out">
-    <p>Занимаюсь сетями — <span class="hi">VPN-туннелированием</span>, маршрутизацией трафика и тем, как провести пакеты мимо того, что специально поставлено, чтобы их остановить.</p>
-    <p>Большая часть времени уходит на протоколы туннелирования, слои обфускации, которые делают зашифрованный трафик похожим на что-то другое, и логику маршрутизации между ними.</p>
-    <p>Держу инфраструктуру в нескольких регионах, настраиваю под задержку и слежу, чтобы не падала, когда сеть начинают инспектировать, троттлить или блокировать целиком.</p>
+    <p data-i18n="about_p1">Занимаюсь сетями — <span class="hi">VPN-туннелированием</span>, маршрутизацией трафика и тем, как провести пакеты мимо того, что специально поставлено, чтобы их остановить.</p>
+    <p data-i18n="about_p2">Большая часть времени уходит на протоколы туннелирования, слои обфускации, которые делают зашифрованный трафик похожим на что-то другое, и логику маршрутизации между ними.</p>
+    <p data-i18n="about_p3">Держу инфраструктуру в нескольких регионах, настраиваю под задержку и слежу, чтобы не падала, когда сеть начинают инспектировать, троттлить или блокировать целиком.</p>
   </div>
 
   <p class="prompt"><span class="user">neikych</span><span class="sep">@</span><span class="path">vpn</span><span class="sep">:~$</span> <span class="cmd">ip route show</span></p>
   <div class="out">
     <div class="routetable">
-<span class="routeline"><span class="col1">wireguard</span><span class="col2">ядро туннеля</span><span class="col3 stb">stable</span></span>
-<span class="routeline"><span class="col1">openvpn</span><span class="col2">совместимость / legacy</span><span class="col3 stb">stable</span></span>
-<span class="routeline"><span class="col1">shadowsocks</span><span class="col2">обфускация трафика</span><span class="col3 act">active</span></span>
-<span class="routeline"><span class="col1">v2ray/vmess</span><span class="col2">обход dpi</span><span class="col3 act">active</span></span>
-<span class="routeline"><span class="col1">trojan</span><span class="col2">маскировка под tls</span><span class="col3 act">active</span></span>
-<span class="routeline"><span class="col1">iptables/nft</span><span class="col2">маршрутизация, nat</span><span class="col3 stb">stable</span></span>
-<span class="routeline"><span class="col1">tc/netem</span><span class="col2">шейпинг, тест задержек</span><span class="col3 act">active</span></span>
-<span class="routeline"><span class="col1">wireshark</span><span class="col2">анализ пакетов</span><span class="col3 stb">stable</span></span>
-<span class="routeline"><span class="col1">python/bash</span><span class="col2">автоматизация</span><span class="col3 stb">stable</span></span>
+<span class="routeline"><span class="col1">wireguard</span><span class="col2" data-i18n="r_wireguard">ядро туннеля</span><span class="col3 stb">stable</span></span>
+<span class="routeline"><span class="col1">openvpn</span><span class="col2" data-i18n="r_openvpn">совместимость / legacy</span><span class="col3 stb">stable</span></span>
+<span class="routeline"><span class="col1">shadowsocks</span><span class="col2" data-i18n="r_shadowsocks">обфускация трафика</span><span class="col3 act">active</span></span>
+<span class="routeline"><span class="col1">v2ray/vmess</span><span class="col2" data-i18n="r_v2ray">обход dpi</span><span class="col3 act">active</span></span>
+<span class="routeline"><span class="col1">trojan</span><span class="col2" data-i18n="r_trojan">маскировка под tls</span><span class="col3 act">active</span></span>
+<span class="routeline"><span class="col1">iptables/nft</span><span class="col2" data-i18n="r_iptables">маршрутизация, nat</span><span class="col3 stb">stable</span></span>
+<span class="routeline"><span class="col1">tc/netem</span><span class="col2" data-i18n="r_tc">шейпинг, тест задержек</span><span class="col3 act">active</span></span>
+<span class="routeline"><span class="col1">wireshark</span><span class="col2" data-i18n="r_wireshark">анализ пакетов</span><span class="col3 stb">stable</span></span>
+<span class="routeline"><span class="col1">python/bash</span><span class="col2" data-i18n="r_python">автоматизация</span><span class="col3 stb">stable</span></span>
     </div>
   </div>
 
@@ -280,6 +315,105 @@
   <p class="prompt"><span class="user">neikych</span><span class="sep">@</span><span class="path">vpn</span><span class="sep">:~$</span> <span class="cursor"></span></p>
 
 </div>
+
+<script>
+  var translations = {
+    ru: {
+      status_line: "system online — connection secure",
+      handle_label: "(рабочий аккаунт)",
+      main_label: "(основной)",
+      about_p1: 'Занимаюсь сетями — <span class="hi">VPN-туннелированием</span>, маршрутизацией трафика и тем, как провести пакеты мимо того, что специально поставлено, чтобы их остановить.',
+      about_p2: 'Большая часть времени уходит на протоколы туннелирования, слои обфускации, которые делают зашифрованный трафик похожим на что-то другое, и логику маршрутизации между ними.',
+      about_p3: 'Держу инфраструктуру в нескольких регионах, настраиваю под задержку и слежу, чтобы не падала, когда сеть начинают инспектировать, троттлить или блокировать целиком.',
+      r_wireguard: "ядро туннеля",
+      r_openvpn: "совместимость / legacy",
+      r_shadowsocks: "обфускация трафика",
+      r_v2ray: "обход dpi",
+      r_trojan: "маскировка под tls",
+      r_iptables: "маршрутизация, nat",
+      r_tc: "шейпинг, тест задержек",
+      r_wireshark: "анализ пакетов",
+      r_python: "автоматизация"
+    },
+    en: {
+      status_line: "system online — connection secure",
+      handle_label: "(work account)",
+      main_label: "(main)",
+      about_p1: 'I work in networking — <span class="hi">VPN tunneling</span>, traffic routing, and getting packets past things designed to stop them.',
+      about_p2: 'Most of my time goes into tunneling protocols, obfuscation layers that make encrypted traffic look like something else, and the routing logic in between.',
+      about_p3: 'I run infrastructure across a few regions, tune it for latency, and keep it up when networks get inspected, throttled, or blocked outright.',
+      r_wireguard: "tunnel core",
+      r_openvpn: "compatibility / legacy",
+      r_shadowsocks: "traffic obfuscation",
+      r_v2ray: "dpi evasion",
+      r_trojan: "tls masquerading",
+      r_iptables: "routing, nat",
+      r_tc: "shaping, latency testing",
+      r_wireshark: "packet analysis",
+      r_python: "automation"
+    },
+    de: {
+      status_line: "System online — Verbindung sicher",
+      handle_label: "(Arbeitskonto)",
+      main_label: "(Hauptkonto)",
+      about_p1: 'Ich arbeite im Netzwerkbereich — <span class="hi">VPN-Tunneling</span>, Traffic-Routing und dem Durchschleusen von Paketen an Dingen vorbei, die genau dafür gebaut wurden, sie zu stoppen.',
+      about_p2: 'Der Großteil meiner Zeit fließt in Tunneling-Protokolle, Verschleierungsschichten, die verschlüsselten Traffic wie etwas anderes aussehen lassen, und die Routing-Logik dazwischen.',
+      about_p3: 'Ich betreibe Infrastruktur in mehreren Regionen, optimiere sie auf Latenz und halte sie am Laufen, wenn Netzwerke inspiziert, gedrosselt oder komplett blockiert werden.',
+      r_wireguard: "Tunnel-Kern",
+      r_openvpn: "Kompatibilität / Legacy",
+      r_shadowsocks: "Traffic-Verschleierung",
+      r_v2ray: "DPI-Umgehung",
+      r_trojan: "TLS-Tarnung",
+      r_iptables: "Routing, NAT",
+      r_tc: "Shaping, Latenztests",
+      r_wireshark: "Paketanalyse",
+      r_python: "Automatisierung"
+    },
+    zh: {
+      status_line: "系统在线 — 连接已加密",
+      handle_label: "(工作账号)",
+      main_label: "(主账号)",
+      about_p1: '我从事网络工作 — <span class="hi">VPN 隧道</span>、流量路由，以及如何让数据包绕过专门用来拦截它们的系统。',
+      about_p2: '大部分时间花在隧道协议、让加密流量伪装成其他内容的混淆层，以及两者之间的路由逻辑上。',
+      about_p3: '我在多个地区维护基础设施，针对延迟进行调优，并在网络被检测、限速或直接封锁时保持其正常运行。',
+      r_wireguard: "隧道核心",
+      r_openvpn: "兼容性 / 旧版",
+      r_shadowsocks: "流量混淆",
+      r_v2ray: "绕过 DPI",
+      r_trojan: "伪装成 TLS",
+      r_iptables: "路由, NAT",
+      r_tc: "整形, 延迟测试",
+      r_wireshark: "数据包分析",
+      r_python: "自动化"
+    }
+  };
+
+  function setLang(lang){
+    var dict = translations[lang] || translations.en;
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      var key = el.getAttribute("data-i18n");
+      if (dict[key] !== undefined) el.innerHTML = dict[key];
+    });
+    document.querySelectorAll(".langsw button").forEach(function(b){
+      b.classList.toggle("active", b.getAttribute("data-lang") === lang);
+    });
+    try{ localStorage.setItem("site_lang", lang); }catch(e){}
+  }
+
+  (function(){
+    var saved = null;
+    try{ saved = localStorage.getItem("site_lang"); }catch(e){}
+    var lang;
+    if (saved && translations[saved]){
+      lang = saved;
+    } else {
+      var browserLang = (navigator.language || "en").slice(0,2).toLowerCase();
+      lang = translations[browserLang] ? browserLang : "en";
+    }
+    setLang(lang);
+  })();
+</script>
 
 </body>
 </html>
