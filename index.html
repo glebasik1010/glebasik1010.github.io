@@ -126,12 +126,98 @@
     color:var(--amber);
     font-size:11px;
     line-height:1.3;
-    white-space:pre;
     margin-bottom:8px;
     opacity:0.9;
   }
+  .banner .status-line{margin-top:2px;}
+
+  /* header glitch */
+  .glitch{
+    position:relative;
+    display:inline-block;
+  }
+  .glitch::before, .glitch::after{
+    content:attr(data-text);
+    position:absolute;
+    top:0; left:0;
+    width:100%;
+    background:var(--bg);
+    overflow:hidden;
+  }
+  .glitch::before{
+    color:#ffd27a;
+    clip-path:inset(0 0 65% 0);
+    animation:glitchTop 5.5s infinite steps(1);
+  }
+  .glitch::after{
+    color:#c98a1c;
+    clip-path:inset(65% 0 0 0);
+    animation:glitchBottom 5.5s infinite steps(1);
+  }
+  @keyframes glitchTop{
+    0%, 92%, 100%{transform:translate(0,0); opacity:0;}
+    93%{transform:translate(-2px,-1px); opacity:1;}
+    94%{transform:translate(2px,1px); opacity:1;}
+    95%{transform:translate(-1px,0); opacity:0;}
+  }
+  @keyframes glitchBottom{
+    0%, 91%, 100%{transform:translate(0,0); opacity:0;}
+    91.5%{transform:translate(2px,1px); opacity:1;}
+    92.5%{transform:translate(-2px,-1px); opacity:1;}
+    93.5%{transform:translate(1px,0); opacity:0;}
+  }
+
+  /* whole-screen flicker */
+  body{animation:flicker 7s infinite;}
+  @keyframes flicker{
+    0%, 96%, 100%{filter:brightness(1);}
+    96.4%{filter:brightness(1.12);}
+    96.8%{filter:brightness(0.92);}
+    97.2%{filter:brightness(1.05);}
+    97.6%{filter:brightness(1);}
+  }
+
+  /* sweeping scan artifact */
+  .scan-artifact{
+    position:fixed;
+    left:0; right:0;
+    height:60px;
+    pointer-events:none;
+    z-index:6;
+    background:linear-gradient(to bottom, transparent, rgba(255,176,46,0.06), transparent);
+    animation:scanSweep 9s linear infinite;
+  }
+  @keyframes scanSweep{
+    0%{top:-60px;}
+    100%{top:100vh;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    body{animation:none;}
+    .glitch::before, .glitch::after{animation:none; opacity:0;}
+    .scan-artifact{display:none;}
+  }
 
   ::selection{background:var(--amber); color:#0a0806;}
+
+  .redact{
+    display:inline-block;
+    cursor:pointer;
+    user-select:none;
+  }
+  .redact .bar{
+    display:inline-block;
+    color:transparent;
+    background:var(--amber-dim);
+    border-radius:2px;
+    padding:0 5px;
+  }
+  .redact .masked{
+    display:none;
+    color:var(--amber);
+  }
+  .redact.revealed .bar{display:none;}
+  .redact.revealed .masked{display:inline;}
 
   @media (max-width:480px){
     body{font-size:13px;}
@@ -144,16 +230,20 @@
 </head>
 <body>
 
+<div class="scan-artifact"></div>
+
 <div class="term">
 
-  <div class="banner">neikych — networking &amp; traffic
-system online — connection secure</div>
+  <div class="banner">
+    <span class="glitch" data-text="neikych — networking &amp; traffic">neikych — networking &amp; traffic</span>
+    <div class="status-line">system online — connection secure</div>
+  </div>
 
   <p class="prompt"><span class="user">neikych</span><span class="sep">@</span><span class="path">vpn</span><span class="sep">:~$</span> <span class="cmd">whoami</span></p>
   <div class="out">
     <div class="kv">
       <span class="k">handle</span><span class="v">Neikych <span class="dim">(рабочий аккаунт)</span></span>
-      <span class="k">main</span><span class="v hi">Glebasik_official <span class="dim">(основной)</span></span>
+      <span class="k">main</span><span class="v hi"><span class="redact" onclick="this.classList.toggle('revealed')"><span class="bar">Glebasik_official</span><span class="masked">Gle••••••••••cial</span></span> <span class="dim">(основной · тапни)</span></span>
       <span class="k">role</span><span class="v">networking · vpn · traffic</span>
     </div>
   </div>
